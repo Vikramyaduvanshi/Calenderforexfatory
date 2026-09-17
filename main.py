@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from calendersc import weakcalender,daycalender
-
+api_key="42d09179d33c598df382b0ccc7c1e4c8"
 app = FastAPI()
 
 @app.get("/")

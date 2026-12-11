@@ -161,7 +161,7 @@ The data below was fetched from the internet for {company} and may contain junk,
 Reply must in {language} (a must), ONE paragraph , plain text only. Today is {date.today():%d %B %Y}.
 """.strip()
 
-    targets = clean_snippets(search_retry(f"{company} NSE share price target analyst"))
+    targets = clean_snippets(search_retry(f"{company} NSE share price target analyses financial"))
     news = clean_snippets(search_retry(f"{company} latest news results"))
 
     finalres = f"TARGETS SEARCH:\n{targets}\n\nNEWS SEARCH:\n{news}"[:7000]

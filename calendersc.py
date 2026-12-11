@@ -91,9 +91,11 @@ def weakcalender(date):
     # Forex Factory URL parameter me 'week' hota hai, 'weak' nahi
     target_url = f"https://www.forexfactory.com/calendar?week={date}.2026"
     data = scrape_forex_factory_week(target_url)
+    print(data)
     return data 
 
 def daycalender(day):
     target_url = f"https://www.forexfactory.com/calendar?day={day}.2026"
     data = scrape_forex_factory_week(target_url)
+    print(data)
     return data

@@ -21,31 +21,48 @@ client= OpenAI(
 )
 
 @tool
-def web_search(query: str, num_of_results: int = 5) -> str:
-    """Search the web (DuckDuckGo). Returns title, description and URL."""
+def web_search(query: str, num_of_results: int = 3) -> str:
+    """
+    Search DuckDuckGo.
+
+    Args:
+        query: Search query string.
+        num_of_results: Number of results to return (default=10).
+
+    Returns:
+        Formatted search results with title, description and URL.
+    """
     try:
         results = list(
             DDGS().text(
                 query=query,
                 max_results=num_of_results,
-                region="in-en",
-                timelimit="m",
+                region="us-en",
+                timelimit="d",
+                backend="google,bing,yahoo,brave,duckduckgo"   # or "bing", "wikipedia"
             )
         )
+
         if not results:
             return f"No results found for query: {query}"
 
-        out = [f"Search results for '{query}':\n"]
-        for i, r in enumerate(results, 1):
-            out.append(
-                f"{i}. **{r.get('title', 'No title')}**\n"
-                f"{r.get('body', 'No description')}\n"
-                f"{r.get('href', 'No URL')}\n"
-            )
-        return "\n".join(out)
-    except Exception as e:
-        return f"Search error: {e}"
+        formatted_result = [f"Search results for '{query}':\n"]
 
+        for i, result in enumerate(results, 1):
+            title = result.get("title", "No title")
+            body = result.get("body", "No description")
+            href = result.get("href", "No URL")
+
+            formatted_result.append(
+                f"{i}. **{title}**\n"
+                f"{body}\n"
+                f"{href}\n"
+            )
+
+        return "\n".join(formatted_result)
+
+    except Exception as e:
+        return f"Search error: {str(e)}"
 
 def getebsearch(s: str) -> str:
     return web_search.invoke({"query": s})

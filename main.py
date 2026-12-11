@@ -1,6 +1,6 @@
 from dotenv import load_dotenv
 load_dotenv()
-from fastapi import FastAPI
+from fastapi import FastAPI,HTTPException
 from calendersc import weakcalender,daycalender
 from websearch import getebsearch,company_snapshot
 from pydantic import BaseModel
@@ -40,16 +40,24 @@ class User(BaseModel):
 
 # rec ltd nse share price analyses financial price target
 @app.get("/expert_analyses")
-async def read_item(company:str="",language:str="english"):
-    result= company_snapshot(company,language)
-    return {"data":result}
+async def expert_analyses(company: str = "", language: str = "english"):
+    company = company.strip()
+    if not company:
+        raise HTTPException(status_code=400, detail="company is required")
 
+    try:
+        result = await company_snapshot(company, language)
+    except Exception as e:
+        print("expert_analyses error:", e)
+        raise HTTPException(status_code=500, detail=str(e))
+
+    return {"data": result}
 # rec ltd nse share price
 
 
 
 @app.post("/nse_code")
-async def read_item(res: User):
+async def nse_code(res: User):
     print("Input:", res.userinput)
     result = await getebsearch(res.userinput)
     return {"data": result}

@@ -1,9 +1,9 @@
 from bs4 import BeautifulSoup
 import requests
-from config import settings
 
-# ScraperAPI key yahan dalein (https://www.scraperapi.com/ se free milti hai)
-SCRAPER_API_KEY = settings.SCRAPER_API_KEY
+import os
+
+SCRAPER_API_KEY = os.getenv("SCRAPER_API_KEY")
 
 def scrape_forex_factory_week(week_url):
     print(f"Fetching URL: {week_url}")

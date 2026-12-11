@@ -3,15 +3,20 @@ from ddgs import DDGS            # purani library ho to: from duckduckgo_search 
 from langchain_core.tools import tool
 import yfinance as yf
 
+
 import re
 import time
 from datetime import date
 
 from openai import OpenAI
-from config import settings
+
+
+import os
+
+groq_key= os.getenv("GROQ_API_KEY")
 
 client= OpenAI(
-    api_key = settings.GROQ_API_KEY2,
+    api_key =groq_key,
     base_url = "https://api.groq.com/openai/v1"
 )
 
@@ -172,4 +177,4 @@ Reply must in {language} (a must), ONE paragraph , plain text only. Today is {da
     )
     analysed = (res.choices[0].message.content or "").strip()
     return {"original": finalres, "analysed": analysed + "\n\nYeh sirf jaankari hai, investment advice nahi."}
-  # symbol NSE site par confirm karo
+  

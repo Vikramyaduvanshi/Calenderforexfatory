@@ -1,8 +1,15 @@
+from dotenv import load_dotenv
+load_dotenv()
 from fastapi import FastAPI
 from calendersc import weakcalender,daycalender
 from websearch import getebsearch,company_snapshot
 from pydantic import BaseModel
-api_key="42d09179d33c598df382b0ccc7c1e4c8"
+from dotenv import load_dotenv
+import os
+
+
+api_key = os.getenv("SCRAPER_API_KEY")
+
 app = FastAPI()
 
 @app.get("/")
